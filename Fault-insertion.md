@@ -7,4 +7,4 @@ The RTL description supports fault insertion into all flip-flops of the core to 
 4. Memory
 5. Bus wires
 
-The groups can be combined. Individual groups refer to bits in the **SEE_GROUP** command line options. For example, to enable faults in the Memory and the Core registers, select **SEE_GROUP=17**. Faults in all groups are enabled with **SEE_GROUP=63**.
+The groups can be combined. Individual groups refer to bits in the **SEE_GROUP** command line options. For example, to enable faults in the Memory and the Core registers, select **SEE_GROUP=17**. Faults in all groups are enabled with **SEE_GROUP=63**. The **SIMULATION** and **SEE_TESTING** pre-compile time [options](https://github.com/janomach/the-hardisc/wiki/Configuration) must be enabled for fault insertion.
