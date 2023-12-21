@@ -1,6 +1,7 @@
 **Basic information**
 
 * [Hardisc](https://github.com/janomach/the-hardisc/wiki)
+* [Configuration](https://github.com/janomach/the-hardisc/wiki/Configuration)
 
 **Pipeline**
 
