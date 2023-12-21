@@ -2,6 +2,7 @@
 
 * [Hardisc](https://github.com/janomach/the-hardisc/wiki)
 * [Configuration](https://github.com/janomach/the-hardisc/wiki/Configuration)
+* [Fault insertion](https://github.com/janomach/the-hardisc/wiki/Fault-insertion)
 
 **Pipeline**
 
