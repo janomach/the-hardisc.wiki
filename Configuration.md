@@ -4,7 +4,7 @@ The options in the [setting.sv](https://github.com/janomach/the-hardisc/blob/mai
 * **SIMULATION** - enables functionalities present only in the simulation (not-synthesizable)
 * **PROTECTED** - enables pipeline protection
 * **IFP** - enables interface protection
-* **SEE_TESTING** - enables SEE insertion logic
+* **SEE_TESTING** - enables SEE (fault) insertion logic
 
 Other available options:
 | Option            | Default  | Description |
