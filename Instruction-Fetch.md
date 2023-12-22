@@ -1,3 +1,5 @@
+
+***
 ## Overview
 
 The fetch stage (**FE**) fetches data from memory via the instruction bus and saves them into the instruction-fetch buffer. The core uses [AMBA 3 AHB-Lite](https://developer.arm.com/documentation/ihi0033/a) protocol for bus transfers. Each transfer comprises the **address phase** and the **data phase**. This means the fetch stage is also separated into two phases: **FE0** (address phase) and **FE1** (data phase). The core sends out a request in the phase FE0, while in the phase FE1, the core awaits a response. According to the protocol, the core can initiate the address phase of transfer **B** if it waits for transfer **A**. The **FE** contains several prediction units to lower the penalty (5 pipeline bubbles) due to taking branches and jumps, whose prediction is saved into the buffer of predictions.
@@ -5,6 +7,10 @@ The fetch stage (**FE**) fetches data from memory via the instruction bus and sa
 ## Registers
 
 ## Instruction Fetch Buffer
+
+If the pipeline is stalled, the instructions are prefetched into the FIFO-like instruction-fetch buffer (**IFB**). The current implementation of **IFB** is purposefully designed for short (input-to-register) I2R paths. The data are pushed always into the same registers (row 0 of the buffer). All entries are shifted if entry 0 is occupied during a data push to save the incoming data into entry 0. The **IFB** is also specially designed to allow predictions of return addresses in the **FE** stage. The prediction is based on the last pushed data into entry 0. This means that the the **IFB** not only outputs the oldest entry but also the newest data for which it can also accept updates of prediction information.
+
+![IFB example](https://github.com/janomach/the-hardisc/blob/main/doc/ifb.png)
 
 ## Predictor
 
@@ -26,4 +32,3 @@ The return address stack **RAS** is also a predictor, typically in the form of a
 
 To check predictions, it is necessary to hold the predicted target address and the information that the prediction was performed (the prediction flag) until the decision about the correctness of the prediction in the **MA** stage is made. It is improbable that the prediction would be made from each instruction present in the pipeline simultaneously. Therefore, it is inefficient to propagate the prediction information through the pipeline and have dedicated registers for it in each stage and row of **IFB**. Instead, the Hardisc contains a separate FIFO-based buffer of predictions (**BoP**), which holds the predicted target addresses. The prediction flag propagates with the instruction through the pipeline. The target address is pushed into the **BoP** whenever the prediction is performed.
 On the other hand, the prediction is performed only if the **BoP** has free space. If the instruction from which the prediction was performed propagates into the **MA** stage, the target address is popped from the **BoP** and evaluated. Each flush of the pipeline also flushes the **BoP**.
-
