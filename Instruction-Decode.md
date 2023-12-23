@@ -1,6 +1,6 @@
 ## Overview
 
-The instruction decode (**ID**) stage aligns data from the **IFB** into RISC-V instructions. The instructions are further decoded and broken into several information chunks for easier processing within the pipeline.
+The instruction decode (**ID**) stage aligns data from the **IFB** into RISC-V instructions. The instructions are further decoded and broken into several information chunks for easier processing in the downstream pipeline stages.
 
 ## Registers
 
@@ -21,3 +21,4 @@ The core can execute 32-bit (**RVI**) and 16-bit (**RVC**) instructions. They ar
 
 ## [Decoder](https://github.com/janomach/the-hardisc/blob/main/rtl/decoder.sv)
 
+The Decoder breaks an instruction from the Aligner into several information chunks for easier processing in the downstream pipeline stages. This includes 5-bit addresses of two source and one destination register and function specifier. The _sctrl_ indicates for the **ID** stage whether the instruction needs values from the general-purpose registers and whether the source address is zero. The _ictrl_ holds information about the unit selected to process the instruction, the type of instruction (**RVI** or **RVC**), and whether the instruction saves results into the general-purpose register. Some registers require immediate value encoded in the instruction. The Decoder extracts this value into the instruction _payload_ signal. The MSB indicates whether there was a prediction from the address of this instruction in the **FE** stage. Any problem during fetching or decoding is indicated by _imiscon_.
