@@ -2,9 +2,17 @@
 ***
 ## Overview
 
-The fetch stage (**FE**) fetches data from memory via the instruction bus and saves them into the instruction-fetch buffer. The core uses [AMBA 3 AHB-Lite](https://developer.arm.com/documentation/ihi0033/a) protocol for bus transfers. Each transfer comprises the **address phase** and the **data phase**. This means the fetch stage is also separated into two phases: **FE0** (address phase) and **FE1** (data phase). The core sends out a request in the phase FE0, while in the phase FE1, the core awaits a response. According to the protocol, the core can initiate the address phase of transfer **B** if it waits for transfer **A**. The **FE** contains several prediction units to lower the penalty (5 pipeline bubbles) due to taking branches and jumps, whose prediction is saved into the buffer of predictions.
+The fetch stage (**FE**) fetches data from memory via the instruction bus and saves them into the instruction-fetch buffer. The core uses [AMBA 3 AHB-Lite](https://developer.arm.com/documentation/ihi0033/a) protocol for bus transfers. Each transfer comprises the **address phase** and the **data phase**, so the fetch stage is also separated into two phases: **FE0** (address phase) and **FE1** (data phase). The core sends out a request in the phase **FE0**, while in the phase **FE1**, the core awaits a response. According to the protocol, the core can initiate the address phase of transfer **B** if it waits for transfer **A**. The **FE** contains several prediction units to lower the penalty (5 pipeline bubbles) due to taking branches and jumps, whose prediction is saved into the buffer of predictions.
 
 ## Registers
+
+| Name    | Bit count | Description |
+| :-----: | :-------: | :--------- |
+| fe0_add |  31       | 31 MSB bits of address in phase **FE0** for access to the instruction bus |
+| fe0_utd |   1       | Indicates that the **FE0** phase is up-to-date |
+| fe1_add |  31       | 31 MSB bits of address in phase **FE1** |
+| fe1_utd |   1       | Indicates that the **FE1** phase is up-to-date |
+| fe1_inf |   2       | Additional information about **FE1** - refer to the file [pipeline_fe1.sv](https://github.com/janomach/the-hardisc/blob/main/rtl/pipeline_1_fe.sv) |
 
 ## Instruction Fetch Buffer
 
@@ -26,7 +34,7 @@ The selection of rows within the BHT and JTB is the same. The rows in the JTB ar
 
 ## Return Address Stack
 
-The return address stack **RAS** is also a predictor, typically in the form of a circular buffer with only several entries, so it occupies less area. The predictions are not based on the instruction address but on the data fetched from program memory (the latest saved into the **IFB**). If the **RAS** detects a return instruction, it predicts a return address. The used **IFB** has a special output port for the latest pushed data, which the **RAS** leverages to evaluate the instruction. The Hardisc supports an extension for compressed (16-bit) instructions, so the **RAS** must count with the alignment of instructions. The **IFB** also contains a special input port leveraged by **RAS** to override the information about predictions from the latest pushed instruction. The return address is pushed into the **BoP** in the same way as the target address from the predictor. The **RAS** has a higher priority. If the **RAS** prediction is correct, there is only a two-bubble penalty instead of 5. Prediction to unaligned addresses creates an additional pipeline bubble due to always aligned fetch addresses.
+The return address stack **RAS** is also a predictor in the form of a circular buffer with only several entries, so it occupies less area. The predictions are not based on the instruction address but on the data fetched from program memory (the latest saved into the **IFB**). If the **RAS** detects a return instruction, it predicts a return address. The used **IFB** has a special output port for the latest pushed data, which the **RAS** leverages to evaluate the instruction. The Hardisc supports an extension for compressed (16-bit) instructions, so the **RAS** must count with the alignment of instructions. The **IFB** also contains a special input port leveraged by **RAS** to override the information about predictions from the latest pushed instruction. The return address is pushed into the **BoP** in the same way as the target address from the predictor. The **RAS** has a higher priority. If the **RAS** prediction is correct, there is only a two-bubble penalty instead of 5. Prediction to unaligned addresses creates an additional pipeline bubble due to always aligned fetch addresses.
 
 ## Buffer of Predictions
 
