@@ -1,5 +1,3 @@
-
-***
 ## Overview
 
 The fetch stage (**FE**) fetches data from memory via the instruction bus and saves them into the instruction-fetch buffer. The core uses [AMBA 3 AHB-Lite](https://developer.arm.com/documentation/ihi0033/a) protocol for bus transfers. Each transfer comprises the **address phase** and the **data phase**, so the fetch stage is also separated into two phases: **FE0** (address phase) and **FE1** (data phase). The core sends out a request in the phase **FE0**, while in the phase **FE1**, the core awaits a response. According to the protocol, the core can initiate the address phase of transfer **B** if it waits for transfer **A**. The **FE** contains several prediction units to lower the penalty (5 pipeline bubbles) due to taking branches and jumps, whose prediction is saved into the buffer of predictions.
