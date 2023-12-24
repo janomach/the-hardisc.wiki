@@ -1,6 +1,6 @@
 ## Overview
 
-The Memory Access (**MA**) stage performs the data bus transfers' data phase. It also evaluates all conditions (branching, exceptions, interrupts,..) for transferring control to another address. This stage also contains control and status registers (CSR) defined in the [privileged](https://github.com/riscv/riscv-isa-manual/releases/tag/Priv-v1.12) RISC-V specification. Due to its simplicity, the Write Back (**WB**) stage is described in the same file as the **MA** stage. This stage is only used to write data to the [registers file](https://github.com/janomach/the-hardisc/blob/main/rtl/rf_controller.sv). In the case of a load instruction, the loaded data are modified inside the [LSU decoder](https://github.com/janomach/the-hardisc/blob/main/rtl/lsu_decoder.sv) before writing to the registers file.
+The Memory Access (**MA**) stage performs the data bus transfers' data phase. It also evaluates all conditions (branching, exceptions, interrupts,..) for transferring control to another address. This stage also contains control and status registers (**CSR**) defined in the [privileged](https://github.com/riscv/riscv-isa-manual/releases/tag/Priv-v1.12) RISC-V specification. Due to its simplicity, the Write Back (**WB**) stage is described in the same file as the **MA** stage. This stage is only used to write data to the [registers file](https://github.com/janomach/the-hardisc/blob/main/rtl/rf_controller.sv). In the case of a load instruction, the loaded data are modified inside the [LSU decoder](https://github.com/janomach/the-hardisc/blob/main/rtl/lsu_decoder.sv) before writing to the registers file.
 
 ## Registers
 
@@ -17,4 +17,4 @@ This unit signalizes the transfer of control (ToC) to another address for branch
 
 ## [CSR Unit](https://github.com/janomach/the-hardisc/blob/main/rtl/csru.sv)
 
-The CSR unit manages control and status registers and evaluates the exception and interrupt conditions. The Hardisc supports only the machine mode from the existing RISC-V privilege modes.
+The **CSR** unit manages control and status registers and evaluates the exception and interrupt conditions. The Hardisc supports only the machine mode from the existing RISC-V privilege modes.
