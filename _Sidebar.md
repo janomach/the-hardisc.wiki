@@ -9,6 +9,11 @@
 **Pipeline**
 
 * [Overview](https://github.com/janomach/the-hardisc/wiki/Pipeline-overview)
+* [Stage 1](https://github.com/janomach/the-hardisc/wiki/Instruction-Fetch)
+* [Stage 2](https://github.com/janomach/the-hardisc/wiki/Instruction-Decode)
+* [Stage 3](https://github.com/janomach/the-hardisc/wiki/Operands-prepare)
+* [Stage 4](https://github.com/janomach/the-hardisc/wiki/Instruction-Execute)
+* [Stage 5, 6](https://github.com/janomach/the-hardisc/wiki/Memory-Access-and-Write-Back)
 
 **Protection**
 
