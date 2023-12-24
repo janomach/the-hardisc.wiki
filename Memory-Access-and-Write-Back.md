@@ -17,7 +17,4 @@ This unit signalizes the transfer of control (ToC) to another address for branch
 
 ## [CSR Unit](https://github.com/janomach/the-hardisc/blob/main/rtl/csru.sv)
 
-The **CSR** unit manages control and status registers and evaluates the exception and interrupt conditions. The Hardisc supports only the machine mode from the existing RISC-V privilege modes. The [decoder](https://github.com/janomach/the-hardisc/blob/main/rtl/decoder.sv) translates the 12-bit addresses of the supported **CSR** into 5 bits. The following table shows available **CSR**.
-
-| Name         | Original address | Translated address|
-| :----------  | :-------: | :--------- |
+The **CSR** unit manages control and status registers and evaluates the exception and interrupt conditions. The Hardisc supports only the machine mode from the existing RISC-V privilege modes. 
