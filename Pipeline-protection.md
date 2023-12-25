@@ -6,9 +6,13 @@ A fault in a system may lead to an unexpected output. A fault-tolerant system mu
 
 The **EX** stage expands duplicated logic into triplicated. The pipeline **d0** is connected to **t0** and **t2**; **d1** is only connected to the **t1** pipeline. The load and store instructions do not need the Executor inside the **EX** stage, so it contains only two copies. The first receives inputs from the **d0** and saves results to the **t0** and **t2**, whereas the second Executor receives inputs from **d1** and is connected to the **t1**. The **MA** stage compares product registers of pipeline **t0** and **t1**, written from the **EX** stage, to detect discrepancies in the Executor. The instruction is marked as corrupted and directly restarted if different results are stored in these registers. [TMR](https://en.wikipedia.org/wiki/Triple_modular_redundancy) protects all **EXMA** and the **MAWB** registers. Each copy of a register in the TMR circuit is driven by one of the **tX** pipelines. The voter at the output of the TMR is also triplicated and drives one **tX** pipeline.
 
-## Reset Point
+## Restarting instruction
+
+Suppose a discrepancy is detected during instruction execution. In that case, an instruction restart is performed by flushing the pipeline and jumping at the address saved in the [Reset Point](https://github.com/janomach/the-hardisc/wiki/Pipeline-overview#reset-point) register protected by TMR. If this register were not present in the architecture and an instruction address was propagated via the pipeline registers (and **IFB**), the TMR would be needed to protect the address registers, which would highly impact area and power consumption.
 
 ## Register File
+
+A single-error correction, double-error detection code is leveraged to protect the register file. The syndrome is checked during reading the register file in the **OP** stage. The checksum is generated in the **WB** stage inside each **tX** pipeline separately. As the register file contains only a single write port, a TMR logic is used to select valid data for the write port from the three pipelines. The instruction is marked as corrupted upon detecting a correctable error in the requested register during reading and restarted from the **MA** stage. The value read from the register file is directly routed to the OP stage parallel to syndrome evaluation and correction logic. This avoids a critical path due to correction logic. The instruction is marked as not correctable upon detection of an uncorrectable error. In this case, an exception is reported if the instruction propagates to the MA stage.
 
 ### Automatic Correction Mechanism
 
