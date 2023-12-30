@@ -33,6 +33,9 @@ Compile the *matrix* example test:
 make compileTest TEST_DIR=example/matrix
 ```
 
+1. Do not forget to enable **SEE_TESTING** in the *setting.sv*; otherwise, the **SEE_PROB** will not have an effect.
+2. Do not forget to enable **PROTECTED** and **IFP** in the *setting.sv*; otherwise, the core will crash (as is expected without the protection).
+
 **EXPERIMENT 1:** Enable SEE only in the predictor's group and check how the timing changes due to random mispredictions. The protected version of Hardisc is not required in this case, as the SEEs will only be generated in the predictor, and the core can detect any misprediction.
 
 **EXPERIMENT 2:** Enable the interface protection in the protected pipeline and SEU generation in memory to see how the timing changes due to memory repairs. The example binaries already contain memory repair routines; no compilation is required.
