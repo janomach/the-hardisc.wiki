@@ -19,5 +19,5 @@
 
 * [Pipeline](https://github.com/janomach/the-hardisc/wiki/Pipeline-protection)
 * [Interface](https://github.com/janomach/the-hardisc/wiki/Interface-protection)
-* [Vulnerabilities](https://github.com/janomach/the-hardisc/wiki/Vulnerability)
+* [Vulnerability](https://github.com/janomach/the-hardisc/wiki/Vulnerability)
 
