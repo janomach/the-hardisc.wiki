@@ -12,3 +12,12 @@ The Hardisc has a single-issue in-order [pipeline](https://github.com/janomach/t
 
 The repository comes with Makefile, containing commands to set up, compile, and simulate a project in the free edition of ModelSim. It contains an example testbench, memory, and interconnect IPs for simulation. The RTL description is designed to support the [emulation](https://github.com/janomach/the-hardisc/wiki/Fault-insertion) of random faults in the simulation. 
 
+## Keep in mind
+
+* The Hardisc is still in development.
+* The architecture of the unprotected pipeline has been developed to integrate protection, which means some design approaches were selected with this bias.
+* The RTL code style is intentionally chosen to allow fault insertion (e.g., flip-flops in the *seu_regs* module).
+* Power consumption optimizations are yet to be integrated.
+
+
+
