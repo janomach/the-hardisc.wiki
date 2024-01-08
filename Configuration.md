@@ -20,7 +20,6 @@ Other available options:
 ## Post-compile time
 The following simulation parameters are command-line arguments and can be set post-compilation.
 
-* **BOOTADD** - booting address in hexadecimal numbering system
 * **CLKPERIOD** - duration of system clock period in picoseconds
 * **TIMEOUT** - simulation time in the number of clock cycles
 * **LOGGING** - controls logging verbosity (0-3)
