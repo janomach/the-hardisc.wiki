@@ -38,7 +38,7 @@ make compileTest TEST_DIR=example/matrix
 ```
 
 1. Do not forget to enable **SEE_TESTING** in the *setting.sv*; otherwise, the **SEE_PROB** will not have an effect.
-2. Do not forget to enable **PROTECTED** and **IFP** in the *setting.sv*; otherwise, the core will crash (as is expected without the protection).
+2. Do not forget to enable **PROTECTED** in the *setting.sv*; otherwise, the core will crash (as is expected without the protection).
 3. Check the demo's [README](https://github.com/janomach/the-hardisc/blob/main/example/freertos/README.md) file
 
 **EXPERIMENT 1:** Enable SEE only in the predictor's group and check how the timing changes due to random mispredictions. The protected version of Hardisc is not required in this case, as the SEEs will only be generated in the predictor, and the core can detect any misprediction.
