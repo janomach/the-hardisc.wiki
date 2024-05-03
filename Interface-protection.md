@@ -1,1 +1,24 @@
-Placeholder - TODO
+## Memory protection against bit-flips
+
+The Hardisc integrates support for a memory protected by ECC with SECDED capability, which means a single error can be corrected and two detected. The protection allows uninterrupted execution of instructions during the presence of correctable errors and provides a mechanism for reporting those errors to software. The core provides maskable interrupts for correctable errors at instruction and data interfaces with memory addresses saved in a custom CSR register. It also provides non-maskable interrupts for uncorrectable errors. 
+
+For more information about memory protection support and how it affects power, performance, and area of the core, refer [here](https://doi.org/10.1109/PACET60398.2024.10497010).
+
+### Instruction interface
+
+The checksum is together with the fetched data saved inside the IFB. To preserve high operational frequency, the data are corrected within the IFB, not between the IFB and Decoder. A pipeline bubble is created if the data are faulty and the IFB contains only one entry.
+
+### Data interface
+
+The aim was to provide protection without significantly impacting the frequency and performance. The loaded data are corrected in the WB stage but cannot be forwarded. It means that the loading of fault data results in a pipeline flush. Protection of the data interface is more complicated since it must also store data in the memory. Every sub-word memory store utilizes a Read-Modify-Write sequence to compute the final memory checksum correctly.
+
+### Error reporting and interrupts
+
+The core provides a possibility to continue executing when the correctable is present for both interfaces, but it does not provide any automatic correction of data in the memory. The software is responsible for implementing such functionality. A new CSR register, `maddrerr`, stores the address containing the detected correctable error. The core provides two new maskable interrupt sources (one for each interface). If an uncorrectable error is detected during instruction or data load, a non-maskable interrupt is raised, which causes an immediate jump to the provided trap handler. 
+
+## Bus protection against transient faults
+
+A hybrid protection approach was selected to cope with transient bus faults. Parity bits protect 8-bit sets of the core request signals, while 1-bit response signals (HREADY and HRESP) from subordinates are triplicated so the master can vote about the majority result. If there is a parity mismatch in the request, a subordinate may signalize such an issue with the HRESP signal. The software can enable an automatic restart of an instruction if a bus error (HRESP) response is received during its execution. If this feature is enabled and the bus error is observed, the pipeline is flushed, and a jump to the address of the faulty instruction is performed to restart its execution. The transfer that failed due to SET is expected to succeed if repeated. If the restarted instruction fails again for the same reason, an exception is raised following a jump to the trap handler. Such behaviour is likely caused by incorrect data bus access or other problems signalled by an
+AHB subordinate. This safety feature allows uninterrupted execution of the software during the presence of transient soft errors while preserving functional error response messages.
+
+For more information about the protection against transient faults in the bus, refer [here](https://doi.org/10.1109/DDECS60919.2024.10508928).
