@@ -18,7 +18,18 @@ The core provides a possibility to continue executing when the correctable is pr
 
 ## Bus protection against transient faults
 
-A hybrid protection approach was selected to cope with transient bus faults. Parity bits protect 8-bit sets of the core request signals, while 1-bit response signals (HREADY and HRESP) from subordinates are triplicated so the master can vote about the majority result. If there is a parity mismatch in the request, a subordinate may signalize such an issue with the HRESP signal. The software can enable an automatic instruction restart via custom CSR register `hrdctrl` if a bus error (HRESP) response is received during execution. If this feature is enabled and the bus error is observed, the pipeline is flushed, and a jump to the address of the faulty instruction is performed to restart its execution. The transfer that failed due to SET is expected to succeed if repeated. If the restarted instruction fails again for the same reason, an exception is raised following a jump to the trap handler. Such behaviour is likely caused by incorrect data bus access or other problems signalled by an
+A hybrid protection approach was selected to cope with transient bus faults. Parity bits protect 8-bit sets of the core request signals, while 1-bit response signals (HREADY and HRESP) from subordinates are triplicated so the master can vote about the majority result. If there is a parity mismatch in the request, a subordinate may signalize such an issue with the HRESP signal. The software can enable an automatic instruction restart via the custom CSR register `hrdctrl` if a bus error (HRESP) response is received during execution. If this feature is enabled and the bus error is observed, the pipeline is flushed, and a jump to the address of the faulty instruction is performed to restart its execution. The transfer that failed due to SET is expected to succeed if repeated. If the restarted instruction fails again for the same reason, an exception is raised following a jump to the trap handler. Such behaviour is likely caused by incorrect data bus access or other problems signalled by an
 AHB subordinate. This safety feature allows uninterrupted execution of the software during the presence of transient soft errors while preserving functional error response messages.
+
+Bus signals protected by individual parity bits can be seen in the table below. Not all signals are required in each implementation. So, the table provides a true number of bits protected by each parity bit on both interfaces (instruction and data).
+
+| Parity bit    | Protected sus signals | Max. bits | Instr. bus | Data bus |
+| --| --------------------- | ----------| -----------| -------- |
+| 0 | HADDR[7:0]   | 8 | 8 | 8 |
+| 1 | HADDR[15:8]  | 8 | 8 | 8 |
+| 2 | HADDR[23:16] | 8 | 8 | 8 |
+| 3 | HADDR[31:24] | 8 | 8 | 8 |
+| 4 | HSIZE, HWRITE, HPROT, HMASTLOCK, HBURST  | 12 | 0 | 3 |
+| 5 | HTRANS       | 2 | 1 | 1 |
 
 For more information about the protection against transient faults in the bus, refer [here](https://doi.org/10.1109/DDECS60919.2024.10508928).
