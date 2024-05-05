@@ -40,7 +40,10 @@ For more information about the protection against transient faults in the bus, r
 
 The address phase signals are determined by pipeline 0, whereas the parity bits are connected to the bus from pipeline 1. Read data with checksum is routed from the bus into both pipelines. The replicated response signals (_HREADY_ and _HRESP_) are connected into separate pipelines. The third replica is not utilized at the instruction interface. 
 
+![Instruction interface protection](https://github.com/janomach/the-hardisc/blob/main/doc/instr_intf.png)
+
 ### Data interface
 
 The address phase signals are determined by pipeline 0, and the corresponding parity bits are connected from pipeline 1. Each pipeline provides the data and checksum to the TMR voter, which selects the majority result for the bus. Read data with checksum is pushed into each of the three pipelines in the **MA** stage. The replicated response signals (_HREADY_ and _HRESP_) are distributed separately into each pipeline.
 
+![ECC protection](https://github.com/janomach/the-hardisc/blob/main/doc/data_intf.png)
