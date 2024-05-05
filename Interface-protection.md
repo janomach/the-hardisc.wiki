@@ -23,7 +23,7 @@ AHB subordinate. This safety feature allows uninterrupted execution of the softw
 
 Bus signals protected by individual parity bits can be seen in the table below. Not all signals are required in each implementation. So, the table provides a true number of bits protected by each parity bit on both interfaces (instruction and data).
 
-| Parity bit    | Protected sus signals | Max. bits | Instr. bus | Data bus |
+| Parity bit    | Protected bus signals | Max. bits | Instr. bus | Data bus |
 | --| --------------------- | ----------| -----------| -------- |
 | 0 | HADDR[7:0]   | 8 | 8 | 8 |
 | 1 | HADDR[15:8]  | 8 | 8 | 8 |
@@ -33,3 +33,14 @@ Bus signals protected by individual parity bits can be seen in the table below. 
 | 5 | HTRANS       | 2 | 1 | 1 |
 
 For more information about the protection against transient faults in the bus, refer [here](https://doi.org/10.1109/DDECS60919.2024.10508928).
+
+## Integration into the [protected pipeline](https://github.com/janomach/the-hardisc/wiki/Pipeline-protection)
+
+### Instruction interface
+
+The address phase signals are determined by pipeline 0, whereas the parity bits are connected to the bus from pipeline 1. Read data with checksum is routed from the bus into both pipelines. The replicated response signals (HREADY and HRESP) are connected into separate pipelines. The third replica is not utilized at the instruction interface. 
+
+### Data interface
+
+The address phase signals are determined by pipeline 0, and the corresponding parity bits are connected from pipeline 1. Each pipeline provides the data and checksum to the TMR voter, which selects the majority result for the bus. Read data with checksum is pushed into each of the three pipelines in the MA stage. The replicated response signals (HREADY and HRESP) are distributed separately into each pipeline.
+
