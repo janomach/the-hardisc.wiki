@@ -25,10 +25,10 @@ Bus signals protected by individual parity bits can be seen in the table below. 
 
 | Parity bit    | Protected bus signals | Max. bits | Instr. bus | Data bus |
 | --| --------------------- | ----------| -----------| -------- |
-| 0 | HADDR[7:0]   | 8 | 8 | 8 |
-| 1 | HADDR[15:8]  | 8 | 8 | 8 |
-| 2 | HADDR[23:16] | 8 | 8 | 8 |
-| 3 | HADDR[31:24] | 8 | 8 | 8 |
+| 0 | HADDR -> bits 0, 4, 8,12,16,20,24,28   | 8 | 8 | 8 |
+| 1 | HADDR -> bits 1, 5, 9,13,17,21,25,29  | 8 | 8 | 8 |
+| 2 | HADDR -> bits 2, 6,10,14,18,22,26,30 | 8 | 8 | 8 |
+| 3 | HADDR -> bits 3, 7,11,15,19,23,27,31 | 8 | 8 | 8 |
 | 4 | HSIZE, HWRITE, HPROT, HMASTLOCK, HBURST  | 12 | 0 | 3 |
 | 5 | HTRANS       | 2 | 1 | 1 |
 
