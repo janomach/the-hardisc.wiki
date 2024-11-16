@@ -2,8 +2,8 @@
 The options in the [setting.sv](https://github.com/janomach/the-hardisc/blob/main/rtl/settings.sv) file configure the architecture of the Hardisc and RTL simulation settings.
 
 * **SIMULATION** - enables functionalities present only in the simulation (not-synthesizable)
-* **PROTECTED** - enables pipeline protection
-* **IFP** - enables interface protection
+* **PROT_PIPE** - enables pipeline protection
+* **PROT_INTF** - enables interface protection
 * **SEE_TESTING** - enables SEE (fault) insertion logic
 
 Other available options:
