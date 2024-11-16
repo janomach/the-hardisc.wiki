@@ -10,7 +10,7 @@ The **EX** stage expands duplicated logic into triplicated. The pipeline **d0** 
 
 Suppose a discrepancy is detected during instruction execution. In that case, an instruction restart is performed by flushing the pipeline and jumping at the address saved in the [Reset Point](https://github.com/janomach/the-hardisc/wiki/Pipeline-overview#reset-point) register protected by TMR. If this register were not present in the architecture and an instruction address was propagated via the pipeline registers (and **IFB**), the TMR would be needed to protect the address registers, which would highly impact area and power consumption.
 
-## Register File
+## Register File (DEPRECATED)
 
 A single-error correction, double-error detection code is leveraged to protect the register file. The syndrome is checked during reading the register file in the **OP** stage. The checksum is generated in the **WB** stage inside each **tX** pipeline separately. As the register file contains only a single write port, a TMR logic is used to select valid data for the write port from the three pipelines. The instruction is marked as corrupted upon detecting a correctable error in the requested register during reading and restarted from the **MA** stage. The value read from the register file is directly routed to the OP stage parallel to syndrome evaluation and correction logic. This avoids a critical path due to correction logic. The instruction is marked as not correctable upon detection of an uncorrectable error. In this case, an exception is reported if the instruction propagates to the MA stage.
 
